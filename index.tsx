@@ -22,6 +22,16 @@ const settings = definePluginSettings({
         default: "",
         isValid: (value: string) => !value || parseUrl(value)?.protocol === PATTERNS.httpsProtocol || "Enter a valid https address."
     },
+    userMenuItem: {
+        type: OptionType.BOOLEAN,
+        description: "Show Search in seenbook in the context menu of users.",
+        default: true
+    },
+    guildMenuItem: {
+        type: OptionType.BOOLEAN,
+        description: "Show Search in seenbook in the context menu of servers.",
+        default: true
+    },
 });
 
 function seenbookUrl(path: string, params?: Record<string, string>) {
@@ -45,15 +55,15 @@ function addItem(children: Array<ReactElement | null>, anchorId: string, item: R
 }
 
 const UserMenuPatch: NavContextMenuPatchCallback = (children, { user }: { user?: User; }) => {
-    if (!user || !seenbookUrl(PATTERNS.paths.home)) return;
+    if (!user || !settings.store.userMenuItem || !seenbookUrl(PATTERNS.paths.home)) return;
     addItem(children, PATTERNS.anchorItems.user,
-        <Menu.MenuItem id="vc-seenbook-user" label="Search in seenbook" action={() => search(PATTERNS.query.user + user.id)} />);
+        <Menu.MenuItem id={PATTERNS.items.user}label="Search in seenbook" action={() => search(PATTERNS.query.user + user.id)} />);
 };
 
 const GuildMenuPatch: NavContextMenuPatchCallback = (children, { guild }: { guild?: Guild; }) => {
-    if (!guild || !seenbookUrl(PATTERNS.paths.home)) return;
+    if (!guild || !settings.store.guildMenuItem || !seenbookUrl(PATTERNS.paths.home)) return;
     addItem(children, PATTERNS.anchorItems.guild,
-        <Menu.MenuItem id="vc-seenbook-guild" label="Search in seenbook" action={() => search(PATTERNS.query.guild + guild.id)} />);
+        <Menu.MenuItem id={PATTERNS.items.guild}label="Search in seenbook" action={() => search(PATTERNS.query.guild + guild.id)} />);
 };
 
 export default definePlugin({
@@ -83,6 +93,6 @@ export default definePlugin({
 
     toolboxActions() {
         if (!seenbookUrl(PATTERNS.paths.home)) return null;
-        return <Menu.MenuItem id="vc-seenbook-open" label="Open seenbook" action={() => open(PATTERNS.paths.home)} />;
+        return <Menu.MenuItem id={PATTERNS.items.open}label="Open seenbook" action={() => open(PATTERNS.paths.home)} />;
     },
 });

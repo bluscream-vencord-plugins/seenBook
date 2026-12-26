@@ -34,6 +34,13 @@ export const PATTERNS = {
         guild: "privacy",
     },
 
+    /** Ids of the items this plugin adds. */
+    items: {
+        user: "vc-seenbook-user",
+        guild: "vc-seenbook-guild",
+        open: "vc-seenbook-open",
+    },
+
     /** Seenbook search query prefixes. */
     query: {
         user: "id:",
