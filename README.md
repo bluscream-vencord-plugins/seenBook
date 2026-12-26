@@ -2,7 +2,7 @@
 
 Equicord user plugin that connects Discord to your own seenbook server.
 
-- **Search in seenbook** in the user and server right-click menus, and in the profile actions menu.
+- **Search in seenbook** in the user and server right-click menus, and in a profile's More menu.
 - **Open seenbook** in the Equicord toolbox.
 - A **Profile** button in message search results, for the user the search is filtered on (from: or mentions:).
 

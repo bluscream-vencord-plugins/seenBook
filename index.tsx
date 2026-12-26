@@ -86,7 +86,7 @@ export default definePlugin({
 
     contextMenus: {
         [PATTERNS.navIds.userContext]: UserMenuPatch,
-        [PATTERNS.navIds.userProfileActions]: UserMenuPatch,
+        [PATTERNS.navIds.userProfileOverflow]: UserMenuPatch,
         [PATTERNS.navIds.guildContext]: GuildMenuPatch,
         [PATTERNS.navIds.guildHeaderPopout]: GuildMenuPatch,
     },

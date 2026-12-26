@@ -23,7 +23,8 @@ export const PATTERNS = {
 
     navIds: {
         userContext: "user-context",
-        userProfileActions: "user-profile-actions",
+        /** The "More" menu of a profile. Discord dropped the older "user-profile-actions" menu. */
+        userProfileOverflow: "user-profile-overflow-menu",
         guildContext: "guild-context",
         guildHeaderPopout: "guild-header-popout",
     },
